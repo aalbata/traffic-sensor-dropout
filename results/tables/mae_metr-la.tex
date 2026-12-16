@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\caption{Overall MAE (mph) on METR-LA Under Clean History, Nine Failure Conditions and Three Persistent-Outage Levels}
+\label{tab:mae_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Condition & FAR-GF-RC & Graph WaveNet & MS-GRU \\
+\midrule
+Clean & $3.126\pm0.023$ & $\underline{3.022}\pm0.014$ & $3.505\pm0.001$ \\
+\addlinespace
+IID-10 & $3.143\pm0.023$ & $\underline{3.033}\pm0.013$ & $3.534\pm0.002$ \\
+IID-30 & $3.193\pm0.023$ & $\underline{3.064}\pm0.012$ & $3.610\pm0.004$ \\
+IID-50 & $3.277\pm0.026$ & $\underline{3.114}\pm0.013$ & $3.738\pm0.006$ \\
+\addlinespace
+TT-25/3 & $3.183\pm0.026$ & $\underline{3.068}\pm0.016$ & $3.615\pm0.001$ \\
+TT-50/6 & $3.307\pm0.039$ & $\underline{3.167}\pm0.030$ & $3.905\pm0.002$ \\
+TT-75/12 & $3.824\pm0.092$ & $\underline{3.484}\pm0.058$ & $5.586\pm0.021$ \\
+\addlinespace
+GC-5 & $3.140\pm0.024$ & $\underline{3.030}\pm0.014$ & $3.572\pm0.001$ \\
+GC-10 & $3.162\pm0.026$ & $\underline{3.045}\pm0.015$ & $3.644\pm0.002$ \\
+GC-20 & $3.208\pm0.028$ & $\underline{3.078}\pm0.016$ & $3.779\pm0.003$ \\
+\addlinespace
+Persistent-nat & $3.133\pm0.024$ & $\underline{3.027}\pm0.014$ & $3.545\pm0.001$ \\
+Persistent-10 & $3.169\pm0.028$ & $\underline{3.053}\pm0.012$ & $3.732\pm0.003$ \\
+Persistent-30 & $3.275\pm0.039$ & $\underline{3.132}\pm0.013$ & $4.217\pm0.008$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+Mean $\pm$ sample standard deviation over three training seeds of the MAE over all natively available target cells, averaged over five mask draws per failure condition and five per persistent-outage level; clean history is evaluated once. The lowest mean in each row is underlined.
+\end{minipage}
+\endgroup
+\end{table}

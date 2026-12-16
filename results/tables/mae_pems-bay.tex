@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\caption{Overall MAE (mph) on PEMS-BAY Under Clean History, Nine Failure Conditions and Three Persistent-Outage Levels}
+\label{tab:mae_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Condition & FAR-GF-RC & Graph WaveNet & \makecell{Causal fill +\\Graph WaveNet} & DCRNN & MS-GRU \\
+\midrule
+Clean & $1.634\pm0.002$ & $\underline{1.571}\pm0.006$ & $1.573\pm0.004$ & $1.626\pm0.004$ & $1.797\pm0.005$ \\
+\addlinespace
+IID-10 & $1.647\pm0.002$ & $\underline{1.581}\pm0.005$ & $1.582\pm0.004$ & $1.635\pm0.003$ & $1.814\pm0.005$ \\
+IID-30 & $1.685\pm0.003$ & $1.609\pm0.007$ & $\underline{1.608}\pm0.005$ & $1.660\pm0.003$ & $1.863\pm0.004$ \\
+IID-50 & $1.752\pm0.006$ & $1.661\pm0.012$ & $\underline{1.651}\pm0.007$ & $1.706\pm0.003$ & $1.946\pm0.005$ \\
+\addlinespace
+TT-25/3 & $1.685\pm0.005$ & $1.619\pm0.010$ & $\underline{1.616}\pm0.003$ & $1.665\pm0.004$ & $1.879\pm0.005$ \\
+TT-50/6 & $1.801\pm0.007$ & $1.732\pm0.016$ & $\underline{1.718}\pm0.006$ & $1.765\pm0.005$ & $2.092\pm0.004$ \\
+TT-75/12 & $2.349\pm0.017$ & $2.189\pm0.007$ & $\underline{2.162}\pm0.015$ & $2.277\pm0.018$ & $3.516\pm0.007$ \\
+\addlinespace
+GC-8 & $1.654\pm0.002$ & $\underline{1.590}\pm0.006$ & $1.592\pm0.003$ & $1.648\pm0.004$ & $1.853\pm0.005$ \\
+GC-16 & $1.677\pm0.003$ & $\underline{1.612}\pm0.006$ & $1.614\pm0.004$ & $1.672\pm0.004$ & $1.909\pm0.005$ \\
+GC-32 & $1.719\pm0.003$ & $\underline{1.649}\pm0.007$ & $1.652\pm0.004$ & $1.716\pm0.005$ & $2.020\pm0.005$ \\
+\addlinespace
+Persistent-nat & $1.676\pm0.018$ & $1.670\pm0.017$ & $\underline{1.590}\pm0.006$ & $1.666\pm0.011$ & $1.877\pm0.037$ \\
+Persistent-10 & $1.895\pm0.117$ & $2.182\pm0.104$ & $\underline{1.673}\pm0.016$ & $1.885\pm0.053$ & $2.283\pm0.207$ \\
+Persistent-30 & $2.462\pm0.366$ & $3.390\pm0.334$ & $\underline{1.892}\pm0.043$ & $2.515\pm0.150$ & $3.262\pm0.616$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Mean $\pm$ sample standard deviation over three training seeds of the MAE over all natively available target cells, averaged over five mask draws per failure condition and five per persistent-outage level; clean history is evaluated once. The lowest mean in each row is underlined.
+\end{minipage}
+\endgroup
+\end{table*}

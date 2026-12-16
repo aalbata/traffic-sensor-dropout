@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\caption{Predicted Scale of FAR-GF-RC Against Its Forecast Errors on PEMS-BAY}
+\label{tab:scale}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Condition & RMSE (mph) & \makecell{RMS of predicted\\scale (mph)} & \makecell{RMS of\\standardized error} & \makecell{Inside 90\%\\interval (\%)} & \makecell{Inside after\\rescaling (\%)} & \makecell{Rank correlation of\\scale and error} \\
+\midrule
+Clean & $3.656$ & $3.583$ & $1.02$ & $93.8$ & $95.2$ & $0.50$ \\
+\addlinespace
+IID-10 & $3.682$ & $3.619$ & $1.02$ & $93.8$ & $95.2$ & $0.50$ \\
+IID-30 & $3.758$ & $3.701$ & $1.02$ & $93.8$ & $95.2$ & $0.50$ \\
+IID-50 & $3.887$ & $3.830$ & $1.03$ & $93.7$ & $95.1$ & $0.50$ \\
+\addlinespace
+TT-25/3 & $3.763$ & $3.667$ & $1.03$ & $93.7$ & $95.1$ & $0.50$ \\
+TT-50/6 & $3.995$ & $3.869$ & $1.04$ & $93.7$ & $95.0$ & $0.51$ \\
+TT-75/12 & $4.787$ & $4.556$ & $1.21$ & $91.9$ & $93.3$ & $0.48$ \\
+\addlinespace
+GC-8 & $3.693$ & $3.614$ & $1.02$ & $93.8$ & $95.1$ & $0.50$ \\
+GC-16 & $3.738$ & $3.649$ & $1.03$ & $93.7$ & $95.1$ & $0.51$ \\
+GC-32 & $3.813$ & $3.722$ & $1.04$ & $93.7$ & $95.0$ & $0.51$ \\
+\addlinespace
+Persistent-nat & $3.730$ & $3.652$ & $1.05$ & $93.6$ & $94.9$ & $0.51$ \\
+Persistent-10 & $4.088$ & $3.989$ & $1.19$ & $92.2$ & $93.6$ & $0.52$ \\
+Persistent-30 & $4.928$ & $4.767$ & $1.46$ & $88.9$ & $90.4$ & $0.54$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Mean over the three FAR-GF-RC runs of the main comparison (seeds 17, 29 and 43), each averaged over its mask draws (one or five). The predicted scale is the standard deviation of the Gaussian predictive distribution of the training objective, in mph; the standardized error is the forecast error divided by the predicted scale, and its root mean square (RMS) is 1 for a calibrated scale. Inside 90\% interval is the share of recorded speeds within the forecast plus or minus 1.645 predicted scales. Rescaling multiplies the scale by one factor per run, fitted on the calibration windows under clean history and every window-level condition, one mask draw each (1.08 to 1.11). The rank correlation is Spearman's correlation between the predicted scale and the absolute error over all forecast cells. The largest standard deviations over runs are 0.46 for the RMS of the standardized error, 5.3 percentage points for the coverage and 0.02 for the rank correlation.
+\end{minipage}
+\endgroup
+\end{table*}

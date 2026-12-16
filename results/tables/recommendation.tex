@@ -1,0 +1,29 @@
+\begin{table*}[!t]
+\caption{Recommendation Rule per Network and Failure Family}
+\label{tab:recommendation}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccl@{}}
+\toprule
+Network & Failure family & \makecell{Lowest family-\\average MAE} & \makecell{FAR-GF-RC lowest\\in every condition} & \makecell{Conditions\\established} & Outcome \\
+\midrule
+PEMS-BAY & IID & Causal fill + Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+PEMS-BAY & TT & Causal fill + Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+PEMS-BAY & GC & Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+\addlinespace
+METR-LA & IID & Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+METR-LA & TT & Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+METR-LA & GC & Graph WaveNet & No & 0 of 3 & Not lowest in every condition \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+FAR-GF-RC is recommended for a failure family when its mean MAE is the lowest of all models in every condition of the family and its advantage over every confirmatory graph baseline is significant after Holm correction in every condition. Conditions established counts the conditions in which that holds.
+\end{minipage}
+\endgroup
+\end{table*}

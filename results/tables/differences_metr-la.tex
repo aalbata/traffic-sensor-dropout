@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\caption{Paired Differences in MAE (mph) Between Each Model and FAR-GF-RC on METR-LA, Without Multiplicity Correction}
+\label{tab:differences_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Condition & Graph WaveNet & MS-GRU \\
+\midrule
+Clean & $-0.104$ $[-0.151,\,-0.057]$ & $0.379$ $[0.320,\,0.438]$ \\
+\addlinespace
+IID-10 & $-0.110$ $[-0.154,\,-0.065]$ & $0.390$ $[0.332,\,0.449]$ \\
+IID-30 & $-0.128$ $[-0.172,\,-0.085]$ & $0.417$ $[0.359,\,0.476]$ \\
+IID-50 & $-0.163$ $[-0.210,\,-0.116]$ & $0.461$ $[0.395,\,0.527]$ \\
+\addlinespace
+TT-25/3 & $-0.115$ $[-0.158,\,-0.072]$ & $0.432$ $[0.368,\,0.497]$ \\
+TT-50/6 & $-0.140$ $[-0.196,\,-0.084]$ & $0.598$ $[0.506,\,0.690]$ \\
+TT-75/12 & $-0.340$ $[-0.436,\,-0.243]$ & $1.763$ $[1.484,\,2.041]$ \\
+\addlinespace
+GC-5 & $-0.110$ $[-0.157,\,-0.062]$ & $0.432$ $[0.369,\,0.496]$ \\
+GC-10 & $-0.118$ $[-0.167,\,-0.069]$ & $0.482$ $[0.411,\,0.552]$ \\
+GC-20 & $-0.130$ $[-0.181,\,-0.079]$ & $0.571$ $[0.492,\,0.650]$ \\
+\addlinespace
+Persistent-nat & $-0.106$ $[-0.155,\,-0.057]$ & $0.412$ $[0.349,\,0.475]$ \\
+Persistent-10 & $-0.117$ $[-0.169,\,-0.064]$ & $0.563$ $[0.480,\,0.645]$ \\
+Persistent-30 & $-0.143$ $[-0.212,\,-0.075]$ & $0.941$ $[0.819,\,1.063]$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Each entry is the MAE of the model minus that of FAR-GF-RC in mph with its 95\% interval from the crossed seed-by-draw analysis (for clean history, evaluated once, over the seeds only); positive values favor FAR-GF-RC. The intervals are not corrected for multiplicity; the confirmatory tests of the graph baselines are reported with Holm correction separately.
+\end{minipage}
+\endgroup
+\end{table*}

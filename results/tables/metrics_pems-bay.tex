@@ -1,0 +1,42 @@
+\begin{table*}[!t]
+\caption{RMSE (mph), MAPE (\%) and WMAPE (\%) on PEMS-BAY}
+\label{tab:metrics_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
+\toprule
+Model & Clean & IID-10 & IID-30 & IID-50 & TT-25/3 & TT-50/6 & TT-75/12 & GC-8 & GC-16 & GC-32 \\
+\midrule
+\multicolumn{11}{l}{RMSE (mph)} \\
+FAR-GF-RC & $3.656$ & $3.682$ & $3.758$ & $3.887$ & $3.763$ & $3.995$ & $4.787$ & $3.693$ & $3.738$ & $3.813$ \\
+Graph WaveNet & $3.562$ & $3.581$ & $3.636$ & $3.732$ & $3.660$ & $3.888$ & $4.755$ & $3.601$ & $3.651$ & $3.728$ \\
+Causal fill + Graph WaveNet & $3.586$ & $3.605$ & $3.656$ & $3.737$ & $3.677$ & $3.889$ & $4.639$ & $3.625$ & $3.672$ & $3.746$ \\
+DCRNN & $3.738$ & $3.754$ & $3.801$ & $3.883$ & $3.819$ & $4.017$ & $4.867$ & $3.779$ & $3.832$ & $3.917$ \\
+MS-GRU & $4.132$ & $4.169$ & $4.271$ & $4.438$ & $4.318$ & $4.799$ & $7.278$ & $4.271$ & $4.407$ & $4.661$ \\
+\addlinespace
+\multicolumn{11}{l}{MAPE (\%)} \\
+FAR-GF-RC & $3.74$ & $3.78$ & $3.89$ & $4.07$ & $3.88$ & $4.21$ & $5.48$ & $3.79$ & $3.85$ & $3.95$ \\
+Graph WaveNet & $3.50$ & $3.54$ & $3.63$ & $3.78$ & $3.65$ & $3.95$ & $5.27$ & $3.55$ & $3.61$ & $3.71$ \\
+Causal fill + Graph WaveNet & $3.52$ & $3.54$ & $3.61$ & $3.72$ & $3.64$ & $3.91$ & $5.06$ & $3.57$ & $3.62$ & $3.72$ \\
+DCRNN & $3.70$ & $3.72$ & $3.79$ & $3.90$ & $3.80$ & $4.05$ & $5.32$ & $3.76$ & $3.82$ & $3.93$ \\
+MS-GRU & $4.24$ & $4.29$ & $4.44$ & $4.68$ & $4.49$ & $5.14$ & $9.47$ & $4.41$ & $4.58$ & $4.91$ \\
+\addlinespace
+\multicolumn{11}{l}{WMAPE (\%)} \\
+FAR-GF-RC & $2.62$ & $2.64$ & $2.70$ & $2.80$ & $2.70$ & $2.88$ & $3.76$ & $2.65$ & $2.69$ & $2.75$ \\
+Graph WaveNet & $2.52$ & $2.53$ & $2.58$ & $2.66$ & $2.59$ & $2.77$ & $3.50$ & $2.54$ & $2.58$ & $2.64$ \\
+Causal fill + Graph WaveNet & $2.52$ & $2.53$ & $2.57$ & $2.64$ & $2.59$ & $2.75$ & $3.46$ & $2.55$ & $2.58$ & $2.64$ \\
+DCRNN & $2.60$ & $2.62$ & $2.66$ & $2.73$ & $2.67$ & $2.82$ & $3.65$ & $2.64$ & $2.68$ & $2.75$ \\
+MS-GRU & $2.88$ & $2.90$ & $2.98$ & $3.12$ & $3.01$ & $3.35$ & $5.63$ & $2.97$ & $3.06$ & $3.23$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Means over seeds of the root mean square error, the mean absolute percentage error and the weighted mean absolute percentage error (absolute errors summed over cells divided by the summed true speeds), all over natively available target cells.
+\end{minipage}
+\endgroup
+\end{table*}

@@ -1,0 +1,27 @@
+{
+  "runs_dir": "runs",
+  "partition": "test",
+  "check": false,
+  "blocks_included": [
+    "A",
+    "D",
+    "B",
+    "C",
+    "F"
+  ],
+  "blocks_excluded": [],
+  "files_read": 3396,
+  "gpu_hours": {
+    "total": 67.84575,
+    "block_A": 20.340416666666666,
+    "block_B": 21.918694444444448,
+    "block_C": 6.561694444444444,
+    "block_D": 4.8878055555555555,
+    "block_E": 0.6762777777777778,
+    "block_F": 13.460861111111111
+  },
+  "holm_family_sizes": {
+    "confirmatory metr-la": 10,
+    "confirmatory pems-bay": 30
+  }
+}

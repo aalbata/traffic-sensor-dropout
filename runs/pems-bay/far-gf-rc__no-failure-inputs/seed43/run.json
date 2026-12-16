@@ -1,0 +1,26 @@
+{
+  "network": "pems-bay",
+  "model": "far-gf-rc",
+  "seed": 43,
+  "epochs": 30,
+  "curriculum": "progressive",
+  "options": {
+    "failure_inputs": false
+  },
+  "loss_weights": {
+    "nll": 0.05,
+    "rec": 0.25,
+    "rel": 0.05
+  },
+  "limit_batches": 0,
+  "parameters": 76239,
+  "device": "cuda",
+  "threads": 2,
+  "torch": "2.14.0+cu130",
+  "python": "3.12.10",
+  "numpy": "2.5.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "extended_epochs": 45
+}

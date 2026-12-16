@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\caption{Overall RMSE (mph) on METR-LA Under Clean History, Nine Failure Conditions and Three Persistent-Outage Levels}
+\label{tab:rmse_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Condition & FAR-GF-RC & Graph WaveNet & MS-GRU \\
+\midrule
+Clean & $6.227\pm0.023$ & $\underline{6.126}\pm0.044$ & $7.068\pm0.015$ \\
+\addlinespace
+IID-10 & $6.256\pm0.024$ & $\underline{6.154}\pm0.046$ & $7.115\pm0.014$ \\
+IID-30 & $6.342\pm0.025$ & $\underline{6.225}\pm0.045$ & $7.241\pm0.015$ \\
+IID-50 & $6.491\pm0.030$ & $\underline{6.346}\pm0.048$ & $7.449\pm0.015$ \\
+\addlinespace
+TT-25/3 & $6.344\pm0.027$ & $\underline{6.240}\pm0.049$ & $7.303\pm0.015$ \\
+TT-50/6 & $6.590\pm0.041$ & $\underline{6.475}\pm0.083$ & $7.890\pm0.018$ \\
+TT-75/12 & $7.389\pm0.065$ & $\underline{7.246}\pm0.137$ & $10.482\pm0.083$ \\
+\addlinespace
+GC-5 & $6.251\pm0.025$ & $\underline{6.146}\pm0.046$ & $7.203\pm0.012$ \\
+GC-10 & $6.293\pm0.027$ & $\underline{6.179}\pm0.047$ & $7.344\pm0.011$ \\
+GC-20 & $6.382\pm0.027$ & $\underline{6.265}\pm0.048$ & $7.606\pm0.012$ \\
+\addlinespace
+Persistent-nat & $6.238\pm0.024$ & $\underline{6.138}\pm0.045$ & $7.153\pm0.013$ \\
+Persistent-10 & $6.299\pm0.028$ & $\underline{6.192}\pm0.043$ & $7.545\pm0.014$ \\
+Persistent-30 & $6.467\pm0.038$ & $\underline{6.360}\pm0.048$ & $8.494\pm0.029$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+Mean $\pm$ sample standard deviation over three training seeds of the RMSE over all natively available target cells, averaged over five mask draws per failure condition and five per persistent-outage level; clean history is evaluated once. The lowest mean in each row is underlined.
+\end{minipage}
+\endgroup
+\end{table}

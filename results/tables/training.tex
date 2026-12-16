@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\caption{Training Runs, Epoch Budget and Wall Time}
+\label{tab:training}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
+\toprule
+Network & Model & \makecell{Runs\\finished} & \makecell{Continued\\past budget} & \makecell{Still improving\\at epoch 45} & \makecell{Epochs\\trained} & \makecell{Best\\epoch} & \makecell{Median time\\per epoch (s)} & \makecell{Wall time\\(h)} \\
+\midrule
+PEMS-BAY & FAR-GF-RC & 3 of 3 & 1 & 0 & 30--45 & 29--44 & $50$ & $2.1$ \\
+ & Graph WaveNet & 3 of 3 & 2 & 1 & 30--45 & 26--43 & $227$ & $7.1$ \\
+ & Causal fill + Graph WaveNet & 3 of 3 & 1 & 0 & 30--45 & 24--37 & $226$ & $5.9$ \\
+ & DCRNN & 3 of 3 & 2 & 0 & 30--45 & 26--43 & $319$ & $10.9$ \\
+ & MS-GRU & 3 of 3 & 0 & 0 & 30 & 25--30 & $37$ & $1.4$ \\
+ & Ablation variants & 27 of 27 & 18 & 6 & 30--45 & 25--45 & $49$ & $20.9$ \\
+ & Withheld schedules & 9 of 9 & 5 & 3 & 30--45 & 25--45 & $72$ & $5.9$ \\
+\addlinespace
+METR-LA & FAR-GF-RC & 3 of 3 & 2 & 1 & 30--45 & 27--45 & $21$ & $1.2$ \\
+ & Graph WaveNet & 3 of 3 & 1 & 0 & 30--45 & 24--45 & $102$ & $2.4$ \\
+ & MS-GRU & 3 of 3 & 0 & 0 & 30 & 26 & $15$ & $0.6$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Every run had a budget of 30 epochs; a run whose selection MAE was still falling at the end of the budget (lowest value of the last five epochs more than 0.5\% below the lowest of the earlier epochs) continued from its last state to 45 epochs, and the checkpoint with the lowest selection MAE over all epochs was kept. Still improving counts the continued runs that met the same criterion at epoch 45. Wall time is the time of the training jobs on one GPU, one job at a time. Median time per epoch covers training, the scoring of the selection windows under both checkpoint rules and the saving of checkpoints, and it reflects the clock rate of the GPU during the run, which dropped at times under sustained load; cost comparisons therefore use the controlled measurement of Section~\Mref{sec:cost}.
+\end{minipage}
+\endgroup
+\end{table*}

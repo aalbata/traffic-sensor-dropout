@@ -1,0 +1,36 @@
+\begin{table*}[!t]
+\caption{RMSE (mph), MAPE (\%) and WMAPE (\%) on METR-LA}
+\label{tab:metrics_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
+\toprule
+Model & Clean & IID-10 & IID-30 & IID-50 & TT-25/3 & TT-50/6 & TT-75/12 & GC-5 & GC-10 & GC-20 \\
+\midrule
+\multicolumn{11}{l}{RMSE (mph)} \\
+FAR-GF-RC & $6.227$ & $6.256$ & $6.342$ & $6.491$ & $6.344$ & $6.590$ & $7.389$ & $6.251$ & $6.293$ & $6.382$ \\
+Graph WaveNet & $6.126$ & $6.154$ & $6.225$ & $6.346$ & $6.240$ & $6.475$ & $7.246$ & $6.146$ & $6.179$ & $6.265$ \\
+MS-GRU & $7.068$ & $7.115$ & $7.241$ & $7.449$ & $7.303$ & $7.890$ & $10.482$ & $7.203$ & $7.344$ & $7.606$ \\
+\addlinespace
+\multicolumn{11}{l}{MAPE (\%)} \\
+FAR-GF-RC & $8.84$ & $8.90$ & $9.06$ & $9.36$ & $9.04$ & $9.47$ & $11.29$ & $8.89$ & $8.97$ & $9.14$ \\
+Graph WaveNet & $8.49$ & $8.56$ & $8.71$ & $8.94$ & $8.69$ & $9.06$ & $10.53$ & $8.53$ & $8.58$ & $8.73$ \\
+MS-GRU & $10.28$ & $10.39$ & $10.70$ & $11.22$ & $10.73$ & $11.94$ & $19.66$ & $10.58$ & $10.90$ & $11.52$ \\
+\addlinespace
+\multicolumn{11}{l}{WMAPE (\%)} \\
+FAR-GF-RC & $5.41$ & $5.44$ & $5.53$ & $5.67$ & $5.51$ & $5.73$ & $6.62$ & $5.44$ & $5.48$ & $5.55$ \\
+Graph WaveNet & $5.23$ & $5.25$ & $5.31$ & $5.39$ & $5.31$ & $5.48$ & $6.03$ & $5.25$ & $5.27$ & $5.33$ \\
+MS-GRU & $6.07$ & $6.12$ & $6.25$ & $6.47$ & $6.26$ & $6.76$ & $9.67$ & $6.18$ & $6.31$ & $6.54$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Means over seeds of the root mean square error, the mean absolute percentage error and the weighted mean absolute percentage error (absolute errors summed over cells divided by the summed true speeds), all over natively available target cells.
+\end{minipage}
+\endgroup
+\end{table*}

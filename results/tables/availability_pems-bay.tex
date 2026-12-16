@@ -1,0 +1,47 @@
+\begin{table*}[!t]
+\caption{MAE (mph) by Sensor Availability Under Clean History and Persistent Outages on PEMS-BAY}
+\label{tab:availability_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lclccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{MAE by latest availability (mph)} \\
+\cmidrule(lr){4-6}
+History & \makecell{Target cells\\currently out (\%)} & Model & Currently out & Recently out & Fully observed \\
+\midrule
+Clean & $0.01$ & FAR-GF-RC & $0.802\pm0.007$ & $0.781\pm0.006$ & $1.634\pm0.002$ \\
+ &  & Graph WaveNet & $0.779\pm0.027$ & $0.774\pm0.017$ & $1.572\pm0.006$ \\
+ &  & Causal fill + Graph WaveNet & $0.774\pm0.009$ & $0.764\pm0.007$ & $1.574\pm0.004$ \\
+ &  & DCRNN & $0.780\pm0.016$ & $0.789\pm0.016$ & $1.627\pm0.004$ \\
+ &  & MS-GRU & $0.811\pm0.015$ & $0.811\pm0.011$ & $1.798\pm0.005$ \\
+\addlinespace
+Persistent-nat & $1.67$ & FAR-GF-RC & $4.092\pm1.164$ & $1.548\pm0.009$ & $1.636\pm0.002$ \\
+ &  & Graph WaveNet & $7.327\pm0.935$ & $1.500\pm0.019$ & $1.574\pm0.005$ \\
+ &  & Causal fill + Graph WaveNet & $2.492\pm0.116$ & $1.478\pm0.013$ & $1.575\pm0.004$ \\
+ &  & DCRNN & $2.895\pm0.144$ & $1.577\pm0.012$ & $1.645\pm0.009$ \\
+ &  & MS-GRU & $6.535\pm2.029$ & $1.763\pm0.011$ & $1.798\pm0.005$ \\
+\addlinespace
+Persistent-10 & $9.92$ & FAR-GF-RC & $4.209\pm1.172$ & $1.676\pm0.009$ & $1.638\pm0.002$ \\
+ &  & Graph WaveNet & $7.583\pm1.002$ & $1.633\pm0.021$ & $1.585\pm0.007$ \\
+ &  & Causal fill + Graph WaveNet & $2.538\pm0.098$ & $1.603\pm0.007$ & $1.577\pm0.007$ \\
+ &  & DCRNN & $3.117\pm0.160$ & $1.812\pm0.046$ & $1.747\pm0.042$ \\
+ &  & MS-GRU & $6.655\pm2.061$ & $1.904\pm0.012$ & $1.798\pm0.005$ \\
+\addlinespace
+Persistent-30 & $29.76$ & FAR-GF-RC & $4.355\pm1.208$ & $1.712\pm0.018$ & $1.651\pm0.011$ \\
+ &  & Graph WaveNet & $7.482\pm1.080$ & $1.707\pm0.027$ & $1.648\pm0.016$ \\
+ &  & Causal fill + Graph WaveNet & $2.586\pm0.107$ & $1.640\pm0.020$ & $1.592\pm0.021$ \\
+ &  & DCRNN & $3.573\pm0.204$ & $2.155\pm0.135$ & $2.053\pm0.127$ \\
+ &  & MS-GRU & $6.683\pm2.067$ & $1.929\pm0.010$ & $1.794\pm0.005$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+A sensor is currently out in a window if its latest history value is unavailable, recently out if an earlier history value is unavailable but the latest is available, and fully observed otherwise. The second column gives the share of evaluated target cells whose sensor is currently out. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table*}

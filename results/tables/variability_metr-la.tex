@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\caption{Variation of the Confirmatory Differences Over Mask Draws and Training Seeds on METR-LA}
+\label{tab:variability_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Difference over draws (mph)} & & \multicolumn{3}{c}{Standard deviation (mph)} \\
+\cmidrule(lr){3-5} \cmidrule(lr){7-9}
+Baseline & Condition & Smallest & Median & Largest & \makecell{FAR-GF-RC lower\\(\% of draws)} & Seed & Draw & Residual \\
+\midrule
+Graph WaveNet & Clean & $-0.104$ & $-0.104$ & $-0.104$ & $0$ & $0.0189$ & n/a & n/a \\
+ & IID-10 & $-0.110$ & $-0.110$ & $-0.109$ & $0$ & $0.0180$ & $0.0004$ & $0.0004$ \\
+ & IID-30 & $-0.130$ & $-0.128$ & $-0.127$ & $0$ & $0.0176$ & $0.0008$ & $0.0008$ \\
+ & IID-50 & $-0.166$ & $-0.163$ & $-0.161$ & $0$ & $0.0189$ & $0.0015$ & $0.0012$ \\
+ & TT-25/3 & $-0.116$ & $-0.115$ & $-0.114$ & $0$ & $0.0175$ & $0.0007$ & $0.0007$ \\
+ & TT-50/6 & $-0.141$ & $-0.140$ & $-0.138$ & $0$ & $0.0224$ & $0.0010$ & $0.0015$ \\
+ & TT-75/12 & $-0.341$ & $-0.341$ & $-0.335$ & $0$ & $0.0389$ & $0.0024$ & $0.0027$ \\
+ & GC-5 & $-0.110$ & $-0.110$ & $-0.109$ & $0$ & $0.0192$ & $0.0001$ & $0.0005$ \\
+ & GC-10 & $-0.118$ & $-0.118$ & $-0.118$ & $0$ & $0.0198$ & $0.0001$ & $0.0006$ \\
+ & GC-20 & $-0.131$ & $-0.130$ & $-0.129$ & $0$ & $0.0205$ & $0.0000$ & $0.0011$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+For each mask draw the difference (baseline minus FAR-GF-RC, mph) is averaged over the training seeds; the smallest, median and largest of these per-draw differences are shown with the share of draws in which FAR-GF-RC has the lower MAE. The last three columns are the square roots of the seed, draw and residual variance components of the crossed analysis, truncated at zero. Clean history has one evaluation, so its draw and residual components are not defined.
+\end{minipage}
+\endgroup
+\end{table*}

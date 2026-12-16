@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\caption{Overall RMSE (mph) on PEMS-BAY Under Clean History, Nine Failure Conditions and Three Persistent-Outage Levels}
+\label{tab:rmse_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+Condition & FAR-GF-RC & Graph WaveNet & \makecell{Causal fill +\\Graph WaveNet} & DCRNN & MS-GRU \\
+\midrule
+Clean & $3.656\pm0.017$ & $\underline{3.562}\pm0.008$ & $3.586\pm0.012$ & $3.738\pm0.012$ & $4.132\pm0.031$ \\
+\addlinespace
+IID-10 & $3.682\pm0.016$ & $\underline{3.581}\pm0.006$ & $3.605\pm0.013$ & $3.754\pm0.012$ & $4.169\pm0.028$ \\
+IID-30 & $3.758\pm0.013$ & $\underline{3.636}\pm0.008$ & $3.656\pm0.017$ & $3.801\pm0.011$ & $4.271\pm0.024$ \\
+IID-50 & $3.887\pm0.013$ & $\underline{3.732}\pm0.016$ & $3.737\pm0.021$ & $3.883\pm0.009$ & $4.438\pm0.021$ \\
+\addlinespace
+TT-25/3 & $3.763\pm0.021$ & $\underline{3.660}\pm0.023$ & $3.677\pm0.012$ & $3.819\pm0.011$ & $4.318\pm0.028$ \\
+TT-50/6 & $3.995\pm0.017$ & $\underline{3.888}\pm0.031$ & $3.889\pm0.020$ & $4.017\pm0.012$ & $4.799\pm0.017$ \\
+TT-75/12 & $4.787\pm0.022$ & $4.755\pm0.007$ & $\underline{4.639}\pm0.042$ & $4.867\pm0.032$ & $7.278\pm0.122$ \\
+\addlinespace
+GC-8 & $3.693\pm0.017$ & $\underline{3.601}\pm0.009$ & $3.625\pm0.012$ & $3.779\pm0.011$ & $4.271\pm0.025$ \\
+GC-16 & $3.738\pm0.016$ & $\underline{3.651}\pm0.009$ & $3.672\pm0.012$ & $3.832\pm0.010$ & $4.407\pm0.021$ \\
+GC-32 & $3.813\pm0.014$ & $\underline{3.728}\pm0.010$ & $3.746\pm0.011$ & $3.917\pm0.011$ & $4.661\pm0.020$ \\
+\addlinespace
+Persistent-nat & $3.730\pm0.024$ & $3.847\pm0.068$ & $\underline{3.615}\pm0.016$ & $3.799\pm0.023$ & $4.320\pm0.111$ \\
+Persistent-10 & $4.088\pm0.211$ & $5.100\pm0.320$ & $\underline{3.763}\pm0.036$ & $4.125\pm0.084$ & $5.165\pm0.470$ \\
+Persistent-30 & $4.928\pm0.592$ & $7.173\pm0.721$ & $\underline{4.148}\pm0.118$ & $5.070\pm0.242$ & $6.769\pm1.074$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Mean $\pm$ sample standard deviation over three training seeds of the RMSE over all natively available target cells, averaged over five mask draws per failure condition and five per persistent-outage level; clean history is evaluated once. The lowest mean in each row is underlined.
+\end{minipage}
+\endgroup
+\end{table*}

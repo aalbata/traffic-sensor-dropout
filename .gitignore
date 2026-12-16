@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+reproduced/
+work/
+data/*.h5
+data/*.csv

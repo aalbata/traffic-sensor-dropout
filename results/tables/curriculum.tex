@@ -1,0 +1,34 @@
+\begin{table*}[!t]
+\caption{Probability That a Training Minibatch Receives Each Condition}
+\label{tab:curriculum}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Progressive schedule, epochs} & \multicolumn{2}{c}{Variants} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Condition & 1 to 4 & 5 to 10 & 11 to 18 & 19 to 30 & Uniform mixed & Fixed severity \\
+\midrule
+Clean & $1.00$ & $0.20$ & $0.00$ & $0.00$ & $0.173$ & $0.173$ \\
+IID-10 & $0.00$ & $0.40$ & $0.00$ & $0.10$ & $0.120$ & $0.000$ \\
+IID-30 & $0.00$ & $0.40$ & $0.20$ & $0.15$ & $0.193$ & $0.427$ \\
+IID-50 & $0.00$ & $0.00$ & $0.20$ & $0.15$ & $0.113$ & $0.000$ \\
+TT-25/3 & $0.00$ & $0.00$ & $0.25$ & $0.10$ & $0.107$ & $0.000$ \\
+TT-50/6 & $0.00$ & $0.00$ & $0.35$ & $0.15$ & $0.153$ & $0.320$ \\
+TT-75/12 & $0.00$ & $0.00$ & $0.00$ & $0.15$ & $0.060$ & $0.000$ \\
+GC-8 (GC-5) & $0.00$ & $0.00$ & $0.00$ & $0.05$ & $0.020$ & $0.000$ \\
+GC-16 (GC-10) & $0.00$ & $0.00$ & $0.00$ & $0.07$ & $0.028$ & $0.080$ \\
+GC-32 (GC-20) & $0.00$ & $0.00$ & $0.00$ & $0.08$ & $0.032$ & $0.000$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Each minibatch of 32 windows receives one condition, drawn with these probabilities; every window of the minibatch then receives its own mask of that condition. Cluster sizes on METR-LA are given in parentheses. Uniform mixed training uses the average frequencies of the progressive schedule over its 30 epochs from the first epoch; fixed-severity training assigns the average share of each family to its middle severity in every epoch. A run continued beyond epoch 30 keeps the probabilities of its last stage, so the frequencies over all its epochs then differ between the progressive schedule and uniform mixed training. The withheld-condition schedules set the probabilities of the withheld conditions to zero and renormalize each stage.
+\end{minipage}
+\endgroup
+\end{table*}

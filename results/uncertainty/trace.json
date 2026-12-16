@@ -1,0 +1,9 @@
+{
+  "sensor": 0,
+  "episode_first_row": 42045,
+  "episode_end_row": 42081,
+  "training_seed": 17,
+  "level": "Persistent-30",
+  "draw": 20261201,
+  "partition": "test"
+}

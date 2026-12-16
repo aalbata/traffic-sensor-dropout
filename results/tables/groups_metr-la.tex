@@ -1,0 +1,47 @@
+\begin{table*}[!t]
+\caption{MAE and RMSE (mph) by Sensor Group Under Temporal-Tail and Geographic-Cluster Failure on METR-LA}
+\label{tab:groups_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}\medmuskip=1mu\relax
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{MAE (mph)} & \multicolumn{3}{c}{RMSE (mph)} &  \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Condition & Model & Failed & Boundary & \makecell{Unaffected or\\operational} & Failed & Boundary & \makecell{Unaffected or\\operational} & \makecell{Failed, MAE\\increase over\\clean (\%)} \\
+\midrule
+TT-25/3 & FAR-GF-RC & $3.300\pm0.037$ &  & $3.144\pm0.022$ & $6.568\pm0.047$ &  & $6.267\pm0.020$ & $5.6\pm0.4$ \\
+ & Graph WaveNet & $3.177\pm0.029$ &  & $3.032\pm0.011$ & $6.466\pm0.074$ &  & $6.162\pm0.040$ & $5.1\pm0.5$ \\
+ & MS-GRU & $3.947\pm0.004$ &  & $3.504\pm0.001$ & $7.972\pm0.017$ &  & $7.064\pm0.015$ & $12.6\pm0.1$ \\
+\addlinespace
+TT-50/6 & FAR-GF-RC & $3.439\pm0.053$ &  & $3.174\pm0.025$ & $6.829\pm0.062$ &  & $6.339\pm0.018$ & $10.0\pm0.9$ \\
+ & Graph WaveNet & $3.283\pm0.044$ &  & $3.051\pm0.017$ & $6.717\pm0.104$ &  & $6.222\pm0.062$ & $8.6\pm1.0$ \\
+ & MS-GRU & $4.304\pm0.005$ &  & $3.503\pm0.001$ & $8.633\pm0.020$ &  & $7.060\pm0.015$ & $22.8\pm0.2$ \\
+\addlinespace
+TT-75/12 & FAR-GF-RC & $4.000\pm0.115$ &  & $3.298\pm0.022$ & $7.642\pm0.085$ &  & $6.576\pm0.010$ & $27.9\pm2.8$ \\
+ & Graph WaveNet & $3.597\pm0.067$ &  & $3.146\pm0.030$ & $7.483\pm0.151$ &  & $6.488\pm0.092$ & $19.0\pm1.7$ \\
+ & MS-GRU & $6.284\pm0.028$ &  & $3.506\pm0.001$ & $11.402\pm0.103$ &  & $7.067\pm0.014$ & $79.3\pm0.8$ \\
+\addlinespace
+GC-5 & FAR-GF-RC & $3.598\pm0.075$ & $3.231\pm0.020$ & $3.127\pm0.023$ & $6.942\pm0.062$ & $6.371\pm0.021$ & $6.230\pm0.024$ & $15.1\pm1.7$ \\
+ & Graph WaveNet & $3.312\pm0.034$ & $3.099\pm0.018$ & $3.022\pm0.014$ & $6.697\pm0.070$ & $6.253\pm0.067$ & $6.129\pm0.045$ & $9.6\pm0.6$ \\
+ & MS-GRU & $6.281\pm0.028$ & $3.619\pm0.004$ & $3.503\pm0.001$ & $11.393\pm0.105$ & $7.248\pm0.015$ & $7.064\pm0.015$ & $79.2\pm0.8$ \\
+\addlinespace
+GC-10 & FAR-GF-RC & $3.759\pm0.090$ & $3.122\pm0.021$ & $3.132\pm0.023$ & $7.250\pm0.091$ & $6.244\pm0.016$ & $6.240\pm0.023$ & $20.3\pm2.1$ \\
+ & Graph WaveNet & $3.424\pm0.041$ & $2.990\pm0.017$ & $3.026\pm0.014$ & $6.928\pm0.076$ & $6.096\pm0.057$ & $6.140\pm0.045$ & $13.3\pm0.9$ \\
+ & MS-GRU & $6.377\pm0.029$ & $3.443\pm0.001$ & $3.507\pm0.001$ & $11.512\pm0.103$ & $6.957\pm0.009$ & $7.070\pm0.015$ & $81.9\pm0.8$ \\
+\addlinespace
+GC-20 & FAR-GF-RC & $3.844\pm0.085$ & $3.184\pm0.016$ & $3.139\pm0.023$ & $7.467\pm0.081$ & $6.346\pm0.007$ & $6.252\pm0.021$ & $23.0\pm2.0$ \\
+ & Graph WaveNet & $3.508\pm0.033$ & $3.066\pm0.010$ & $3.031\pm0.015$ & $7.190\pm0.049$ & $6.268\pm0.039$ & $6.155\pm0.048$ & $16.1\pm0.6$ \\
+ & MS-GRU & $6.328\pm0.029$ & $3.490\pm0.001$ & $3.507\pm0.001$ & $11.477\pm0.102$ & $7.044\pm0.014$ & $7.068\pm0.014$ & $80.5\pm0.8$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Under GC failure, boundary sensors are the sensors that did not fail among the four nearest physical neighbors of a failed sensor and the rest are unaffected; under TT failure the sensors that did not fail are operational and there is no boundary group. The increase is that of the failed sensors' MAE over the model's overall MAE under clean history, computed per seed. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table*}

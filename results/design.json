@@ -1,0 +1,14 @@
+{
+ "network": "metr-la",
+ "sensors": 207,
+ "training_steps": 23990,
+ "steps_without_any_reading": 1301,
+ "minimum_gap_steps": 3,
+ "step_minutes": 5,
+ "natural_share": 0.017498317408061067,
+ "gaps": 2501,
+ "median_steps": 8.0,
+ "mean_steps": 32.86005597760896,
+ "p90_steps": 65.0,
+ "max_steps": 1145
+}

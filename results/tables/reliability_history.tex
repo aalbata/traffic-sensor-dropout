@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\caption{Reliability Scores of FAR-GF-RC by History Availability and Elapsed Gap}
+\label{tab:reliability_history}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+History value & \makecell{IID\\score} & \makecell{TT\\score} & \makecell{GC\\score} & \makecell{Persistent\\score} & \makecell{IID\\below 0.05 (\%)} & \makecell{TT\\below 0.05 (\%)} & \makecell{GC\\below 0.05 (\%)} & \makecell{Persistent\\below 0.05 (\%)} \\
+\midrule
+Available & $1.000$ & $1.000$ & $1.000$ & $1.000$ & $0.0$ & $0.0$ & $0.0$ & $0.0$ \\
+Unavailable, gap 1 & $0.014$ & $0.007$ & $0.001$ & $0.013$ & $100.0$ & $100.0$ & $100.0$ & $100.0$ \\
+Unavailable, gap 2--3 & $0.016$ & $0.012$ & $0.001$ & $0.018$ & $100.0$ & $100.0$ & $100.0$ & $100.0$ \\
+Unavailable, gap 4--6 & $0.021$ & $0.022$ & $0.002$ & $0.027$ & $97.7$ & $82.2$ & $100.0$ & $84.3$ \\
+Unavailable, gap 7--12 & $0.021$ & $0.009$ & $0.009$ & $0.036$ & $96.8$ & $100.0$ & $100.0$ & $82.7$ \\
+Unavailable, gap 13--24 & -- & $0.024$ & $0.024$ & $0.186$ & -- & $100.0$ & $100.0$ & $26.9$ \\
+Unavailable, gap 25--48 & -- & -- & -- & $0.613$ & -- & -- & -- & $0.0$ \\
+Unavailable, gap 49--96 & -- & -- & -- & $0.492$ & -- & -- & -- & $0.0$ \\
+Unavailable, gap 97--288 & -- & -- & -- & $0.117$ & -- & -- & -- & $49.0$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Mean reliability score of the history cells of the test windows, and the share of scores below 0.05, for available cells and for unavailable cells by elapsed gap (steps of 5 min since the last available value), pooled over the conditions of each failure family and their mask draws, per FAR-GF-RC run and then averaged over the runs. A dash marks a gap that does not occur in a family.
+\end{minipage}
+\endgroup
+\end{table*}

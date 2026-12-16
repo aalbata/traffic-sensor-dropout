@@ -1,0 +1,47 @@
+\begin{table}[!t]
+\caption{MAE (mph) 15, 30 and 60 Minutes Ahead on PEMS-BAY}
+\label{tab:horizon_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{MAE at forecast horizon (mph)} \\
+\cmidrule(lr){3-5}
+Condition & Model & 15 min & 30 min & 60 min \\
+\midrule
+Clean & FAR-GF-RC & $1.360\pm0.004$ & $1.692\pm0.002$ & $2.016\pm0.010$ \\
+ & Graph WaveNet & $1.325\pm0.005$ & $1.636\pm0.005$ & $1.903\pm0.009$ \\
+ & \makecell[l]{Causal fill +\\Graph WaveNet} & $1.325\pm0.001$ & $1.637\pm0.005$ & $1.910\pm0.006$ \\
+ & DCRNN & $1.368\pm0.004$ & $1.685\pm0.005$ & $1.971\pm0.001$ \\
+ & MS-GRU & $1.418\pm0.003$ & $1.849\pm0.007$ & $2.326\pm0.008$ \\
+\addlinespace
+IID-50 & FAR-GF-RC & $1.493\pm0.004$ & $1.792\pm0.005$ & $2.116\pm0.011$ \\
+ & Graph WaveNet & $1.454\pm0.017$ & $1.709\pm0.013$ & $1.944\pm0.007$ \\
+ & \makecell[l]{Causal fill +\\Graph WaveNet} & $1.438\pm0.005$ & $1.697\pm0.008$ & $1.942\pm0.009$ \\
+ & DCRNN & $1.476\pm0.004$ & $1.751\pm0.006$ & $2.011\pm0.004$ \\
+ & MS-GRU & $1.600\pm0.003$ & $1.981\pm0.007$ & $2.432\pm0.007$ \\
+\addlinespace
+TT-75/12 & FAR-GF-RC & $2.217\pm0.017$ & $2.355\pm0.017$ & $2.545\pm0.020$ \\
+ & Graph WaveNet & $2.089\pm0.017$ & $2.205\pm0.005$ & $2.322\pm0.007$ \\
+ & \makecell[l]{Causal fill +\\Graph WaveNet} & $2.072\pm0.016$ & $2.175\pm0.015$ & $2.294\pm0.014$ \\
+ & DCRNN & $2.171\pm0.022$ & $2.282\pm0.018$ & $2.416\pm0.009$ \\
+ & MS-GRU & $3.423\pm0.008$ & $3.528\pm0.008$ & $3.648\pm0.005$ \\
+\addlinespace
+GC-32 & FAR-GF-RC & $1.466\pm0.004$ & $1.770\pm0.002$ & $2.074\pm0.010$ \\
+ & Graph WaveNet & $1.425\pm0.008$ & $1.706\pm0.007$ & $1.952\pm0.008$ \\
+ & \makecell[l]{Causal fill +\\Graph WaveNet} & $1.427\pm0.003$ & $1.708\pm0.005$ & $1.959\pm0.007$ \\
+ & DCRNN & $1.480\pm0.005$ & $1.767\pm0.007$ & $2.030\pm0.001$ \\
+ & MS-GRU & $1.679\pm0.003$ & $2.067\pm0.007$ & $2.497\pm0.008$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+MAE of the forecasts 3, 6 and 12 steps of five minutes ahead, for clean history and the most severe condition of each failure family. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table}

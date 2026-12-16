@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\caption{Failure Conditions and Share of History Cells Selected for Removal}
+\label{tab:conditions}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Condition & History removed & \makecell{PEMS-BAY\\(\%)} & \makecell{METR-LA\\(\%)} \\
+\midrule
+Clean & none & $0.00$ & $0.00$ \\
+\addlinespace
+IID-10 & each cell, probability 0.1 & $10.00$ & $10.00$ \\
+IID-30 & each cell, probability 0.3 & $30.00$ & $30.00$ \\
+IID-50 & each cell, probability 0.5 & $50.00$ & $50.00$ \\
+\addlinespace
+TT-25/3 & last 3 steps of 25\% of sensors & $6.23$ & $6.28$ \\
+TT-50/6 & last 6 steps of 50\% of sensors & $25.08$ & $25.12$ \\
+TT-75/12 & all 12 steps of 75\% of sensors & $75.08$ & $74.88$ \\
+\addlinespace
+GC-8 (GC-5) & all steps, cluster of 8 (5) & $2.46$ & $2.42$ \\
+GC-16 (GC-10) & all steps, cluster of 16 (10) & $4.92$ & $4.83$ \\
+GC-32 (GC-20) & all steps, cluster of 32 (20) & $9.85$ & $9.66$ \\
+\addlinespace
+Persistent-nat & outages, natural share & \multicolumn{2}{c}{$1.75$} \\
+Persistent-10 & outages, 10\% of time & \multicolumn{2}{c}{$10.00$} \\
+Persistent-30 & outages, 30\% of time & \multicolumn{2}{c}{$30.00$} \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+Expected share of a window's history cells selected for removal, before intersection with native availability; for persistent outages, the long-run share of sensor time out of service. METR-LA cluster sizes in parentheses.
+\end{minipage}
+\endgroup
+\end{table}

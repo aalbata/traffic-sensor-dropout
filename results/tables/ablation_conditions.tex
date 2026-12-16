@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\caption{Ablations of FAR-GF-RC on PEMS-BAY, MAE Differences (mph) per Condition}
+\label{tab:ablation_conditions}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
+\toprule
+Variant & Clean & IID-10 & IID-30 & IID-50 & TT-25/3 & TT-50/6 & TT-75/12 & GC-8 & GC-16 & GC-32 \\
+\midrule
+Without physical graph & $-0.001$ & $-0.002$ & $-0.003$ & $-0.006$ & $0.000$ & $0.003$ & $-0.020$ & $-0.001$ & $-0.001$ & $-0.001$ \\
+Without adaptive graph & $0.122$$^{*}$ & $0.125$$^{*}$ & $0.134$$^{*}$ & $0.148$$^{*}$ & $0.141$$^{*}$ & $0.218$$^{*}$ & $1.116$$^{*}$ & $0.157$$^{*}$ & $0.191$$^{*}$ & $0.261$$^{*}$ \\
+Reliability fixed at one & $0.004$ & $0.000$ & $-0.009$ & $-0.025$ & $-0.003$ & $-0.005$ & $0.060$ & $0.005$ & $0.006$ & $0.008$ \\
+Reliability equal to the mask & $-0.005$ & $-0.005$ & $-0.006$ & $-0.007$ & $-0.006$ & $0.000$ & $-0.014$ & $-0.005$ & $-0.005$ & $-0.005$ \\
+Without availability and gap channels & $0.005$ & $0.003$ & $-0.003$ & $-0.016$$^{*}$ & $-0.001$ & $-0.006$ & $0.037$ & $0.005$ & $0.006$ & $0.008$$^{*}$ \\
+Without reconstruction term & $-0.019$$^{*}$ & $-0.020$$^{*}$ & $-0.021$$^{*}$ & $-0.020$$^{*}$ & $-0.019$$^{*}$ & $-0.024$$^{*}$ & $-0.029$ & $-0.019$$^{*}$ & $-0.019$$^{*}$ & $-0.019$$^{*}$ \\
+Without likelihood term & $-0.013$$^{*}$ & $-0.014$$^{*}$ & $-0.015$$^{*}$ & $-0.018$ & $-0.015$$^{*}$ & $-0.015$ & $-0.023$ & $-0.013$$^{*}$ & $-0.014$$^{*}$ & $-0.014$$^{*}$ \\
+Uniform mixed training & $-0.013$ & $-0.013$ & $-0.014$ & $-0.013$ & $-0.013$ & $-0.008$ & $-0.004$ & $-0.013$ & $-0.013$ & $-0.012$ \\
+Fixed-severity training & $-0.005$ & $-0.005$ & $-0.004$ & $0.001$ & $-0.003$ & $-0.008$ & $0.124$$^{*}$ & $-0.003$ & $-0.001$ & $0.005$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+MAE of the variant minus that of FAR-GF-RC with the same training seeds and mask draws, in mph; positive values mean that the variant is less accurate. An asterisk marks a 95\% interval of the crossed seed-by-draw analysis (for clean history, over the seeds only) that excludes zero, without multiplicity correction.
+\end{minipage}
+\endgroup
+\end{table*}

@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\caption{Sensitivity of the MAE (mph) to the Checkpoint-Selection Rule on PEMS-BAY}
+\label{tab:checkpoint_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Alternative minus main rule (mph)} & \multicolumn{2}{c}{Graph WaveNet minus FAR-GF-RC (mph)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Condition & FAR-GF-RC & Graph WaveNet & Main rule & Alternative rule \\
+\midrule
+Clean & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.063$ & $-0.063$ $[-0.073,\,-0.053]$ \\
+\addlinespace
+IID-10 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.067$ & $-0.067$ $[-0.075,\,-0.059]$ \\
+IID-30 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.076$ & $-0.076$ $[-0.087,\,-0.066]$ \\
+IID-50 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.091$ & $-0.091$ $[-0.108,\,-0.074]$ \\
+\addlinespace
+TT-25/3 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.066$ & $-0.066$ $[-0.079,\,-0.053]$ \\
+TT-50/6 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.069$ & $-0.069$ $[-0.091,\,-0.046]$ \\
+TT-75/12 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.160$ & $-0.160$ $[-0.189,\,-0.131]$ \\
+\addlinespace
+GC-8 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.064$ & $-0.064$ $[-0.074,\,-0.055]$ \\
+GC-16 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.066$ & $-0.066$ $[-0.075,\,-0.056]$ \\
+GC-32 & $0.000$ $[0.000,\,0.000]$ & $0.000$ $[0.000,\,0.000]$ & $-0.070$ & $-0.070$ $[-0.080,\,-0.061]$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+The main rule keeps the checkpoint with the lowest selection MAE on the selection composite of failure conditions; the alternative rule adds the same windows with clean history. The first columns give the change in MAE when the alternative checkpoint replaces the main one; the last columns compare Graph WaveNet with FAR-GF-RC when both use the same rule. 95\% intervals from the crossed seed-by-draw analysis (for clean history, evaluated once, over the seeds only), without multiplicity correction.
+\end{minipage}
+\endgroup
+\end{table*}

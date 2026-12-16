@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\caption{Forecast Errors and Predicted Scale of FAR-GF-RC by the Availability of Each Sensor's Latest History Value}
+\label{tab:reliability_latest}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Condition & \makecell{Latest value\\unavailable (\%)} & \makecell{MAE, latest\\available (mph)} & \makecell{MAE, latest\\unavailable (mph)} & \makecell{RMS scale, latest\\available (mph)} & \makecell{RMS scale, latest\\unavailable (mph)} & \makecell{Score below 0.05,\\latest unavailable (\%)} \\
+\midrule
+IID-10 & $10.0$ & $1.639$ & $1.719$ & $3.603$ & $3.755$ & $100.0$ \\
+IID-30 & $30.0$ & $1.655$ & $1.756$ & $3.643$ & $3.834$ & $99.8$ \\
+IID-50 & $50.0$ & $1.686$ & $1.819$ & $3.701$ & $3.955$ & $99.7$ \\
+\addlinespace
+TT-25/3 & $24.9$ & $1.643$ & $1.813$ & $3.580$ & $3.917$ & $100.0$ \\
+TT-50/6 & $50.2$ & $1.655$ & $1.945$ & $3.583$ & $4.134$ & $0.0$ \\
+TT-75/12 & $75.1$ & $1.705$ & $2.562$ & $3.574$ & $4.838$ & $100.0$ \\
+\addlinespace
+GC-8 & $2.5$ & $1.635$ & $2.419$ & $3.581$ & $4.726$ & $100.0$ \\
+GC-16 & $4.9$ & $1.635$ & $2.491$ & $3.578$ & $4.816$ & $100.0$ \\
+GC-32 & $9.9$ & $1.635$ & $2.486$ & $3.572$ & $4.886$ & $100.0$ \\
+\addlinespace
+Persistent-nat & $1.7$ & $1.635$ & $4.107$ & $3.584$ & $6.415$ & $41.5$ \\
+Persistent-10 & $9.9$ & $1.640$ & $4.211$ & $3.591$ & $6.526$ & $41.8$ \\
+Persistent-30 & $29.8$ & $1.659$ & $4.355$ & $3.610$ & $6.717$ & $42.0$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Forecast cells of the test windows grouped by whether the latest history value of their sensor is available to the model, pooled over the mask draws, per FAR-GF-RC run and then averaged over the runs. RMS scale is the root mean square of the predicted scale. Score below 0.05 is the share of the forecast cells with an unavailable latest value whose reliability score for that value is below 0.05. Because the cells are pooled over the draws, an MAE can differ slightly from the mean of the per-draw MAEs in Table~\Mref{tab:availability_pems-bay}.
+\end{minipage}
+\endgroup
+\end{table*}

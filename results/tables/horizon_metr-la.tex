@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\caption{MAE (mph) 15, 30 and 60 Minutes Ahead on METR-LA}
+\label{tab:horizon_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{MAE at forecast horizon (mph)} \\
+\cmidrule(lr){3-5}
+Condition & Model & 15 min & 30 min & 60 min \\
+\midrule
+Clean & FAR-GF-RC & $2.802\pm0.019$ & $3.169\pm0.028$ & $3.593\pm0.024$ \\
+ & Graph WaveNet & $2.725\pm0.013$ & $3.065\pm0.022$ & $3.434\pm0.019$ \\
+ & MS-GRU & $2.990\pm0.003$ & $3.535\pm0.004$ & $4.234\pm0.008$ \\
+\addlinespace
+IID-50 & FAR-GF-RC & $2.965\pm0.022$ & $3.307\pm0.029$ & $3.727\pm0.029$ \\
+ & Graph WaveNet & $2.855\pm0.013$ & $3.143\pm0.022$ & $3.475\pm0.023$ \\
+ & MS-GRU & $3.262\pm0.008$ & $3.752\pm0.008$ & $4.413\pm0.006$ \\
+\addlinespace
+TT-75/12 & FAR-GF-RC & $3.624\pm0.102$ & $3.819\pm0.092$ & $4.128\pm0.075$ \\
+ & Graph WaveNet & $3.334\pm0.073$ & $3.490\pm0.060$ & $3.695\pm0.055$ \\
+ & MS-GRU & $5.461\pm0.024$ & $5.590\pm0.027$ & $5.778\pm0.019$ \\
+\addlinespace
+GC-20 & FAR-GF-RC & $2.901\pm0.026$ & $3.244\pm0.033$ & $3.653\pm0.028$ \\
+ & Graph WaveNet & $2.802\pm0.017$ & $3.116\pm0.023$ & $3.463\pm0.021$ \\
+ & MS-GRU & $3.315\pm0.006$ & $3.805\pm0.007$ & $4.438\pm0.008$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+MAE of the forecasts 3, 6 and 12 steps of five minutes ahead, for clean history and the most severe condition of each failure family. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table}

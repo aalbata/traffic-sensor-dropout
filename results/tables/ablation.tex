@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\caption{Ablations of FAR-GF-RC on PEMS-BAY, MAE Differences (mph) per Failure Family}
+\label{tab:ablation}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Variant minus FAR-GF-RC, averaged over the conditions of the family (mph)} \\
+\cmidrule(lr){2-5}
+Variant & Clean & IID & TT & GC \\
+\midrule
+FAR-GF-RC, MAE & $1.634$ & $1.695$ & $1.945$ & $1.683$ \\
+\addlinespace
+Without physical graph & $-0.001$ $[-0.031,\,0.029]$ & $-0.004$ $[-0.026,\,0.018]$ & $-0.006$ $[-0.033,\,0.022]$ & $-0.001$ $[-0.031,\,0.028]$ \\
+Without adaptive graph & $0.122$ $[0.099,\,0.145]$ & $0.136$ $[0.106,\,0.165]$ & $0.492$ $[0.448,\,0.535]$ & $0.203$ $[0.177,\,0.229]$ \\
+Reliability fixed at one & $0.004$ $[-0.019,\,0.026]$ & $-0.011$ $[-0.038,\,0.016]$ & $0.017$ $[-0.057,\,0.092]$ & $0.006$ $[-0.022,\,0.035]$ \\
+Reliability equal to the mask & $-0.005$ $[-0.025,\,0.015]$ & $-0.006$ $[-0.027,\,0.014]$ & $-0.007$ $[-0.031,\,0.018]$ & $-0.005$ $[-0.025,\,0.015]$ \\
+Without availability and gap channels & $0.005$ $[-0.008,\,0.017]$ & $-0.005$ $[-0.021,\,0.010]$ & $0.010$ $[-0.007,\,0.027]$ & $0.006$ $[-0.002,\,0.014]$ \\
+Without reconstruction term & $-0.019$ $[-0.024,\,-0.014]$ & $-0.020$ $[-0.022,\,-0.019]$ & $-0.024$ $[-0.045,\,-0.003]$ & $-0.019$ $[-0.023,\,-0.014]$ \\
+Without likelihood term & $-0.013$ $[-0.021,\,-0.006]$ & $-0.016$ $[-0.028,\,-0.004]$ & $-0.018$ $[-0.045,\,0.010]$ & $-0.014$ $[-0.023,\,-0.004]$ \\
+Uniform mixed training & $-0.013$ $[-0.031,\,0.005]$ & $-0.013$ $[-0.035,\,0.008]$ & $-0.008$ $[-0.035,\,0.018]$ & $-0.012$ $[-0.032,\,0.007]$ \\
+Fixed-severity training & $-0.005$ $[-0.020,\,0.009]$ & $-0.003$ $[-0.021,\,0.016]$ & $0.038$ $[-0.012,\,0.088]$ & $0.000$ $[-0.020,\,0.021]$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+The first row gives the MAE of FAR-GF-RC averaged over the conditions of each family. Each other entry is the MAE of the variant minus that of FAR-GF-RC with the same training seeds and mask draws, averaged over the conditions of the family; positive values mean that the variant is less accurate. 95\% intervals from the crossed seed-by-draw analysis (for clean history, evaluated once, over the seeds only), without multiplicity correction.
+\end{minipage}
+\endgroup
+\end{table*}

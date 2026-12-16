@@ -1,0 +1,16 @@
+{
+ "drawn": [
+  "architecture",
+  "mae_conditions",
+  "differences",
+  "horizon",
+  "persistent",
+  "failed_sensors",
+  "degradation",
+  "ablation",
+  "efficiency",
+  "scale_calibration",
+  "reliability_trace"
+ ],
+ "skipped": []
+}

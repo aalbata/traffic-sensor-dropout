@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "traffic-sensor-dropout"
+abstract: "Code, recorded error sums and trained checkpoints for FAR-GF-RC, a compact graph model that forecasts traffic speed from incomplete sensor histories, and for its controlled comparison with four other models on PEMS-BAY, two of them also on METR-LA, under generated sensor failures and persistent outages."
+authors:
+  - family-names: "Al Bataineh"
+    given-names: "Ali"
+    orcid: "https://orcid.org/0000-0001-9530-7950"
+    affiliation: "Higher Colleges of Technology"
+  - family-names: "Vamsi"
+    given-names: "Bandi"
+    affiliation: "Madanapalle Institute of Technology & Science"
+  - family-names: "Lyons"
+    given-names: "William F."
+    affiliation: "Norwich University"
+license: MIT
+repository-code: "https://github.com/aalbata/traffic-sensor-dropout"
+keywords:
+  - traffic forecasting
+  - missing data
+  - sensor failures
+  - graph neural networks
+  - PEMS-BAY
+  - METR-LA

@@ -1,0 +1,33 @@
+{
+  "partition": "test",
+  "runs": [
+    "runs/pems-bay/far-gf-rc/seed17",
+    "runs/pems-bay/far-gf-rc/seed29",
+    "runs/pems-bay/far-gf-rc/seed43"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "factors": {
+    "17": 1.1131327933514903,
+    "29": 1.0843193989204445,
+    "43": 1.0867998191607882
+  },
+  "passes": 61,
+  "largest_relative_mae_difference": 0.0,
+  "trace": {
+    "sensor": 0,
+    "episode_first_row": 42045,
+    "episode_end_row": 42081,
+    "training_seed": 17,
+    "level": "Persistent-30",
+    "draw": 20261201,
+    "partition": "test"
+  },
+  "device": "cuda",
+  "torch": "2.14.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "minutes": 83.78074882030486
+}

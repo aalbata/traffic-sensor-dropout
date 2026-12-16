@@ -1,0 +1,37 @@
+\begin{table}[!t]
+\caption{Paired Differences in MAE (mph) Between Graph WaveNet and FAR-GF-RC on METR-LA}
+\label{tab:confirmatory_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Graph WaveNet} \\
+\cmidrule(lr){2-4}
+Condition & Difference & 95\% interval & Holm $p$ \\
+\midrule
+Clean & $-0.104$ & $[-0.151,\,-0.057]$ & $0.053$ \\
+\addlinespace
+IID-10 & $-0.110$ & $[-0.154,\,-0.065]$ & $0.053$ \\
+IID-30 & $-0.128$ & $[-0.172,\,-0.085]$ & $0.049$ \\
+IID-50 & $-0.163$ & $[-0.210,\,-0.116]$ & $0.043$ \\
+\addlinespace
+TT-25/3 & $-0.115$ & $[-0.158,\,-0.072]$ & $0.053$ \\
+TT-50/6 & $-0.140$ & $[-0.196,\,-0.084]$ & $0.053$ \\
+TT-75/12 & $-0.340$ & $[-0.436,\,-0.243]$ & $0.043$ \\
+\addlinespace
+GC-5 & $-0.110$ & $[-0.157,\,-0.062]$ & $0.053$ \\
+GC-10 & $-0.118$ & $[-0.167,\,-0.069]$ & $0.053$ \\
+GC-20 & $-0.130$ & $[-0.181,\,-0.079]$ & $0.053$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\columnwidth}
+\footnotesize
+\RaggedRight
+Difference is the MAE of the baseline minus that of FAR-GF-RC in mph, averaged over three training seeds and five mask draws per condition; positive values favor FAR-GF-RC. The 95\% interval and the test come from the crossed seed-by-draw analysis with two degrees of freedom (for clean history, evaluated once, the paired $t$-test over seeds). Holm $p$ is adjusted over the ten comparisons of the confirmatory family on METR-LA.
+\end{minipage}
+\endgroup
+\end{table}

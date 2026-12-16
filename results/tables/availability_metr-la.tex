@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\caption{MAE (mph) by Sensor Availability Under Clean History and Persistent Outages on METR-LA}
+\label{tab:availability_metr-la}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lclccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{MAE by latest availability (mph)} \\
+\cmidrule(lr){4-6}
+History & \makecell{Target cells\\currently out (\%)} & Model & Currently out & Recently out & Fully observed \\
+\midrule
+Clean & $1.80$ & FAR-GF-RC & $4.986\pm0.088$ & $3.340\pm0.041$ & $3.080\pm0.022$ \\
+ &  & Graph WaveNet & $4.393\pm0.141$ & $3.208\pm0.026$ & $2.986\pm0.012$ \\
+ &  & MS-GRU & $5.495\pm0.030$ & $3.676\pm0.026$ & $3.459\pm0.002$ \\
+\addlinespace
+Persistent-nat & $3.50$ & FAR-GF-RC & $4.178\pm0.067$ & $3.318\pm0.041$ & $3.083\pm0.022$ \\
+ &  & Graph WaveNet & $3.803\pm0.072$ & $3.190\pm0.024$ & $2.988\pm0.012$ \\
+ &  & MS-GRU & $5.572\pm0.009$ & $3.672\pm0.023$ & $3.460\pm0.002$ \\
+\addlinespace
+Persistent-10 & $11.45$ & FAR-GF-RC & $3.636\pm0.070$ & $3.256\pm0.034$ & $3.096\pm0.022$ \\
+ &  & Graph WaveNet & $3.398\pm0.031$ & $3.124\pm0.020$ & $2.998\pm0.011$ \\
+ &  & MS-GRU & $5.657\pm0.020$ & $3.643\pm0.014$ & $3.469\pm0.002$ \\
+\addlinespace
+Persistent-30 & $30.69$ & FAR-GF-RC & $3.619\pm0.076$ & $3.196\pm0.027$ & $3.108\pm0.022$ \\
+ &  & Graph WaveNet & $3.408\pm0.020$ & $3.066\pm0.015$ & $2.998\pm0.011$ \\
+ &  & MS-GRU & $5.879\pm0.022$ & $3.591\pm0.009$ & $3.458\pm0.002$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+A sensor is currently out in a window if its latest history value is unavailable, recently out if an earlier history value is unavailable but the latest is available, and fully observed otherwise. The second column gives the share of evaluated target cells whose sensor is currently out. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table*}

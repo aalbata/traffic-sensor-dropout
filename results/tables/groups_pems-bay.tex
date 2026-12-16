@@ -1,0 +1,59 @@
+\begin{table*}[!t]
+\caption{MAE and RMSE (mph) by Sensor Group Under Temporal-Tail and Geographic-Cluster Failure on PEMS-BAY}
+\label{tab:groups_pems-bay}
+\centering
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}\medmuskip=1mu\relax
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{MAE (mph)} & \multicolumn{3}{c}{RMSE (mph)} &  \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Condition & Model & Failed & Boundary & \makecell{Unaffected or\\operational} & Failed & Boundary & \makecell{Unaffected or\\operational} & \makecell{Failed, MAE\\increase over\\clean (\%)} \\
+\midrule
+TT-25/3 & FAR-GF-RC & $1.813\pm0.011$ &  & $1.643\pm0.003$ & $4.007\pm0.030$ &  & $3.678\pm0.017$ & $11.0\pm0.5$ \\
+ & Graph WaveNet & $1.769\pm0.021$ &  & $1.569\pm0.007$ & $3.932\pm0.048$ &  & $3.565\pm0.013$ & $12.6\pm1.0$ \\
+ & Causal fill + Graph WaveNet & $1.749\pm0.006$ &  & $1.573\pm0.002$ & $3.932\pm0.016$ &  & $3.588\pm0.011$ & $11.2\pm0.1$ \\
+ & DCRNN & $1.782\pm0.004$ &  & $1.626\pm0.004$ & $4.047\pm0.008$ &  & $3.740\pm0.013$ & $9.6\pm0.2$ \\
+ & MS-GRU & $2.127\pm0.005$ &  & $1.797\pm0.005$ & $4.837\pm0.019$ &  & $4.131\pm0.031$ & $18.4\pm0.1$ \\
+\addlinespace
+TT-50/6 & FAR-GF-RC & $1.945\pm0.013$ &  & $1.655\pm0.003$ & $4.258\pm0.026$ &  & $3.711\pm0.007$ & $19.0\pm0.6$ \\
+ & Graph WaveNet & $1.892\pm0.026$ &  & $1.571\pm0.007$ & $4.170\pm0.050$ &  & $3.580\pm0.009$ & $20.4\pm1.3$ \\
+ & Causal fill + Graph WaveNet & $1.859\pm0.009$ &  & $1.576\pm0.002$ & $4.152\pm0.023$ &  & $3.606\pm0.016$ & $18.2\pm0.3$ \\
+ & DCRNN & $1.899\pm0.006$ &  & $1.629\pm0.005$ & $4.266\pm0.011$ &  & $3.751\pm0.014$ & $16.8\pm0.3$ \\
+ & MS-GRU & $2.385\pm0.003$ &  & $1.796\pm0.005$ & $5.380\pm0.012$ &  & $4.131\pm0.031$ & $32.8\pm0.2$ \\
+\addlinespace
+TT-75/12 & FAR-GF-RC & $2.562\pm0.021$ &  & $1.705\pm0.007$ & $5.065\pm0.021$ &  & $3.829\pm0.027$ & $56.8\pm1.1$ \\
+ & Graph WaveNet & $2.382\pm0.011$ &  & $1.607\pm0.005$ & $5.055\pm0.014$ &  & $3.708\pm0.041$ & $51.6\pm0.3$ \\
+ & Causal fill + Graph WaveNet & $2.353\pm0.020$ &  & $1.588\pm0.001$ & $4.925\pm0.049$ &  & $3.647\pm0.028$ & $49.6\pm1.2$ \\
+ & DCRNN & $2.483\pm0.023$ &  & $1.657\pm0.003$ & $5.177\pm0.037$ &  & $3.785\pm0.012$ & $52.7\pm1.3$ \\
+ & MS-GRU & $4.087\pm0.008$ &  & $1.795\pm0.005$ & $8.056\pm0.150$ &  & $4.129\pm0.031$ & $127.5\pm0.4$ \\
+\addlinespace
+GC-8 & FAR-GF-RC & $2.423\pm0.018$ & $1.692\pm0.004$ & $1.634\pm0.002$ & $4.903\pm0.005$ & $3.841\pm0.022$ & $3.655\pm0.017$ & $48.3\pm1.0$ \\
+ & Graph WaveNet & $2.330\pm0.026$ & $1.622\pm0.007$ & $1.570\pm0.005$ & $4.881\pm0.062$ & $3.723\pm0.018$ & $3.561\pm0.007$ & $48.3\pm1.1$ \\
+ & Causal fill + Graph WaveNet & $2.358\pm0.023$ & $1.625\pm0.003$ & $1.573\pm0.004$ & $4.923\pm0.042$ & $3.756\pm0.008$ & $3.584\pm0.012$ & $49.9\pm1.5$ \\
+ & DCRNN & $2.474\pm0.028$ & $1.682\pm0.006$ & $1.626\pm0.004$ & $5.141\pm0.051$ & $3.898\pm0.020$ & $3.737\pm0.012$ & $52.1\pm1.6$ \\
+ & MS-GRU & $4.056\pm0.009$ & $1.828\pm0.008$ & $1.797\pm0.005$ & $8.034\pm0.145$ & $4.238\pm0.039$ & $4.131\pm0.031$ & $125.7\pm0.2$ \\
+\addlinespace
+GC-16 & FAR-GF-RC & $2.493\pm0.014$ & $1.654\pm0.002$ & $1.635\pm0.002$ & $5.056\pm0.011$ & $3.766\pm0.016$ & $3.655\pm0.017$ & $52.6\pm0.7$ \\
+ & Graph WaveNet & $2.412\pm0.029$ & $1.589\pm0.004$ & $1.570\pm0.005$ & $5.084\pm0.055$ & $3.655\pm0.003$ & $3.560\pm0.006$ & $53.5\pm1.3$ \\
+ & Causal fill + Graph WaveNet & $2.426\pm0.018$ & $1.588\pm0.006$ & $1.572\pm0.003$ & $5.095\pm0.029$ & $3.681\pm0.023$ & $3.581\pm0.012$ & $54.2\pm1.1$ \\
+ & DCRNN & $2.556\pm0.024$ & $1.649\pm0.004$ & $1.626\pm0.004$ & $5.361\pm0.044$ & $3.842\pm0.018$ & $3.735\pm0.012$ & $57.1\pm1.4$ \\
+ & MS-GRU & $4.084\pm0.008$ & $1.806\pm0.004$ & $1.796\pm0.005$ & $8.069\pm0.147$ & $4.212\pm0.034$ & $4.129\pm0.031$ & $127.3\pm0.4$ \\
+\addlinespace
+GC-32 & FAR-GF-RC & $2.487\pm0.015$ & $1.657\pm0.004$ & $1.635\pm0.002$ & $5.017\pm0.011$ & $3.635\pm0.025$ & $3.658\pm0.016$ & $52.2\pm0.8$ \\
+ & Graph WaveNet & $2.389\pm0.028$ & $1.595\pm0.002$ & $1.567\pm0.005$ & $5.007\pm0.046$ & $3.543\pm0.008$ & $3.561\pm0.005$ & $52.1\pm1.3$ \\
+ & Causal fill + Graph WaveNet & $2.395\pm0.022$ & $1.593\pm0.001$ & $1.570\pm0.003$ & $5.004\pm0.033$ & $3.558\pm0.007$ & $3.582\pm0.010$ & $52.2\pm1.4$ \\
+ & DCRNN & $2.536\pm0.031$ & $1.650\pm0.007$ & $1.626\pm0.004$ & $5.284\pm0.052$ & $3.684\pm0.020$ & $3.738\pm0.011$ & $55.9\pm1.8$ \\
+ & MS-GRU & $4.080\pm0.008$ & $1.819\pm0.002$ & $1.794\pm0.005$ & $8.034\pm0.150$ & $4.098\pm0.021$ & $4.129\pm0.032$ & $127.1\pm0.4$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{1mm}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize
+\RaggedRight
+Under GC failure, boundary sensors are the sensors that did not fail among the four nearest physical neighbors of a failed sensor and the rest are unaffected; under TT failure the sensors that did not fail are operational and there is no boundary group. The increase is that of the failed sensors' MAE over the model's overall MAE under clean history, computed per seed. Mean $\pm$ sample standard deviation over seeds.
+\end{minipage}
+\endgroup
+\end{table*}
